@@ -1,8 +1,9 @@
 mod recursive;
 mod math;
-//mod physics;
+mod physics;
 use crate::recursive::fibo;
 use crate::math::vector3d::{Ve3};
+use crate::physics::mechanics::{Particle, Force, newton_law};
 
 fn main() {
     println!("Hello, world!");
@@ -33,5 +34,14 @@ fn main() {
     ve5.scale_p(2.0);
     println!("{} is vector 5 after scaling by 2",ve5.to_string());
     println!("{} is vector 4",ve4.to_string());
+
+    let particle = Particle::new(Ve3::new(0.0,0.0,0.0), Ve3::new(1.0,1.0,1.0), Ve3::new(0.0,0.0,0.0), 1.0);
+    let mut force = Force::new(Ve3::zero());
+    force.sum_forces(&[], Some(1.0), Some(Ve3::new(1.0,1.0,1.0)));
+    println!("Force calculée avec F=ma : {}", force.get_force().to_string());
+
+    let mut newton = newton_law(particle, force);
+
+    println!("{} is the result of the newton law", newton.to_string());
 
 }

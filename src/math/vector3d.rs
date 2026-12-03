@@ -104,6 +104,10 @@ impl Ve3{
         return format!("[{} {} {}]", self.x, self.y, self.z);
     }
 
+    pub fn to_string_2D(&self) -> String{
+        return format!("[{} {}]", self.x, self.y);
+    }
+
     pub fn cross_p(&self, ve :&Ve3) -> Ve3{
         return Self::new(self.y*ve.z-self.z*ve.y,self.z*ve.x-self.x*ve.z,self.x*ve.y-self.y*ve.x);
     }
@@ -146,7 +150,7 @@ impl Ve3{
     pub fn scale_p(&mut self, s :f64){
         self.x = self.x * s;
         self.y=  self.y * s;
-        self.z= self.z * s;
+        self.z=  self.z * s;
     }
 
 }
