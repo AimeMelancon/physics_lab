@@ -95,19 +95,6 @@ impl Ve3{
         return self.z;
     }
     //functions
-    /**
-        * @brief Returns a string representation of the vector.
-        * 
-        * @return String representation of the vector.
-        */
-    pub fn to_string(&self) -> String{
-        return format!("[{} {} {}]", self.x, self.y, self.z);
-    }
-
-    pub fn to_string_2D(&self) -> String{
-        return format!("[{} {}]", self.x, self.y);
-    }
-
     pub fn cross_p(&self, ve :&Ve3) -> Ve3{
         return Self::new(self.y*ve.z-self.z*ve.y,self.z*ve.x-self.x*ve.z,self.x*ve.y-self.y*ve.x);
     }
@@ -153,4 +140,21 @@ impl Ve3{
         self.z=  self.z * s;
     }
 
+    pub fn div_p(&mut self, s :f64){
+        if s != 0.0 {
+            self.x = self.x / s;
+            self.y=  self.y / s;
+            self.z=  self.z / s;
+        }
+    }
+
+}
+
+impl std::fmt::Display for Ve3 {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match f.precision() {
+            Some(p) => write!(f, "[{:.*}, {:.*}, {:.*}]", p, self.x, p, self.y, p, self.z),
+            None => write!(f, "[{}, {}, {}]", self.x, self.y, self.z),
+        }
+    }
 }
