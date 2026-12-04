@@ -3,8 +3,10 @@ mod math;
 mod physics;
 use crate::recursive::fibo;
 use crate::math::vector3d::{Ve3};
-use crate::physics::forces::Force;
-use crate::physics::mechanics::{Particle, newton_law};
+use crate::physics::classical_mechanics::forces::Force;
+use crate::physics::classical_mechanics::mechanics::{Particle, newton_law};
+use crate::physics::optics::snell_descartes::{critical_angle, transmitted_angle};
+use crate::physics::optics::RefractiveIndex;
 
 fn main() {
     println!("Hello, world!");
@@ -12,6 +14,19 @@ fn main() {
     for i in (0..=5).rev(){
         println!("{} est le nombre de Fibonacci de {}",fibo(i),i);
     }
+
+    let glass_index = RefractiveIndex::new(1.5).expect("Indice de verre valide");
+    let air_index = RefractiveIndex::new(1.0).expect("Indice d'air valide");
+    let incident_angle_degrees = 30.0;
+    let transmitted = transmitted_angle(glass_index, air_index, incident_angle_degrees)
+        .expect("L'angle ne doit pas produire de réflexion totale");
+    let critical = critical_angle(glass_index, air_index)
+        .expect("Un angle critique existe pour le passage du verre à l'air");
+
+    println!(
+        "Snell-Descartes : {incident_angle_degrees:.2}° dans le verre donne {transmitted:.2}° dans l'air"
+    );
+    println!("Angle critique verre-air : {critical:.2}°");
 
     // Caisse de 10 kg glissant à droite, poussée sur un sol horizontal rugueux.
     let mass = 10.0;

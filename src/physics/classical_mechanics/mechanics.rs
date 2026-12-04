@@ -12,7 +12,7 @@
 // F= ma where the a have 3 components : x, y ,z
 
 use crate::math::vector3d::Ve3;
-use crate::physics::forces::Force;
+use super::forces::Force;
 
 #[derive(Clone, Copy)]
 pub struct Particle{
